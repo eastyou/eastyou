@@ -200,6 +200,12 @@
 | [phonetics](https://github.com/eastyou/phonetics) | 国际音标：44 个音标要领、例词与音标卡 | 音标表、口腔示意、四选一 |
 | [circlekit](https://github.com/eastyou/circlekit) | 圆与扇形：周长、面积、弧长与圆环计算 | 公式换算、保留小数、练习纸 |
 | [valence](https://github.com/eastyou/valence) | 化合价：价态查询、交叉法写化学式与读名 | 化合价表、最简约分、公式解析 |
+| [microbe](https://github.com/eastyou/microbe) | 微生物：细菌真菌病毒特征卡与判类 | 三类对比、规则匹配、四选一 |
+| [polyphone](https://github.com/eastyou/polyphone) | 多音字：30 个常用字的读音词例卡片 | 读音标注、词例释义、四选一 |
+| [polygon](https://github.com/eastyou/polygon) | 多边形：内角和、正多边形内角外角 | 公式换算、边数反推、对角线数 |
+| [planets](https://github.com/eastyou/planets) | 八大行星：特征卡、排行、对比与练习 | 行星数据、排序字段、四选一 |
+| [silkroad](https://github.com/eastyou/silkroad) | 丝绸之路：路线、城市、商品与人物 | 路线节点、城市史实、双向交流 |
+| [oceancurrent](https://github.com/eastyou/oceancurrent) | 洋流：16 条洋流性质、气候影响与渔场 | 暖寒流、渔场关联、SVG 分布图 |
 
 ---
 
@@ -2461,6 +2467,84 @@ valence query --symbol O
 valence formula --cation Al --anion SO4
 valence name --formula CaCO3
 valence sheet --count 8 --seed 1 -o sheet.html --answers
+```
+
+## microbe
+
+[![CI](https://github.com/eastyou/microbe/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/microbe/actions/workflows/ci.yml)
+
+初中生物微生物工具：内置 26 条细菌、真菌、病毒三类数据（结构要点、营养方式、繁殖方式、利弊与常见例子），支持按特征描述做关键词规则判类（并注明仅供参考），三类对比、四选一测验、正反面卡片与 A4 练习纸。
+
+```bash
+microbe list --type 真菌
+microbe show --name 大肠杆菌
+microbe classify --desc "没有成形的细胞核，靠分裂繁殖"
+microbe sheet --count 8 --seed 1 -o sheet.html --answers
+```
+
+## polyphone
+
+[![CI](https://github.com/eastyou/polyphone/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/polyphone/actions/workflows/ci.yml)
+
+小学语文多音字工具：内置 30 个常用多音字、68 个读音，每个读音含拼音、词例、释义与造句。支持查字读音、句子选音四选一测验、正反面字卡与 A4 练习纸（选读音、看字写读音组词、词与读音配对、造句填空）。
+
+```bash
+polyphone show --char 好
+polyphone show --char 长
+polyphone quiz --count 10 --seed 1
+polyphone sheet --count 8 --seed 1 -o sheet.html --answers
+```
+
+## polygon
+
+[![CI](https://github.com/eastyou/polygon/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/polygon/actions/workflows/ci.yml)
+
+初中数学多边形工具：按公式计算 n 边形内角和 (n-2)×180°、外角和 360°、对角线数 n(n-3)/2，求正多边形单个内角与外角，由单个内角或外角反推边数并回代校验。含边数-内角匹配校验与 A4 练习纸。
+
+```bash
+polygon sum --sides 5
+polygon interior --sides 6
+polygon sides --interior 108
+polygon diagonal --sides 8
+```
+
+## planets
+
+[![CI](https://github.com/eastyou/planets/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/planets/actions/workflows/ci.yml)
+
+小学科学八大行星工具：按距太阳顺序内置八颗行星的距离、公转周期、自转周期、直径、质量比、卫星数、平均温度、大气成分与特征。支持按距离/直径/温度/公转周期排行、多颗对比、四选一测验与 A4 练习纸。
+
+```bash
+planets list
+planets show --name 木星
+planets rank --field 直径
+planets compare --names 地球,火星,木星
+```
+
+## silkroad
+
+[![CI](https://github.com/eastyou/silkroad/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/silkroad/actions/workflows/ci.yml)
+
+初中历史丝绸之路工具：陆上丝路主干路线七站（长安到罗马）及各段走向，10 个关键城市、12 种往来商品、5 位历史人物。支持路线、城市、商品、人物查询，四选一测验、混合卡片与 A4 练习纸（路线排序、城市填空、商品流向连线、人物匹配）。
+
+```bash
+silkroad route
+silkroad city --name 敦煌
+silkroad goods --name 丝绸
+silkroad person --name 张骞
+```
+
+## oceancurrent
+
+[![CI](https://github.com/eastyou/oceancurrent/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/oceancurrent/actions/workflows/ci.yml)
+
+初中地理洋流工具：内置 16 条主要洋流的性质（暖流/寒流）、所在大洋、流向、经过地区、对气候的影响与关联渔场。支持按大洋筛选、单条查询、影响说明、两条对比、四选一测验与 A4 练习纸，演示页含 SVG 简化分布图。
+
+```bash
+oceancurrent list --ocean 太平洋
+oceancurrent show --name 日本暖流
+oceancurrent impact --name 北大西洋暖流
+oceancurrent compare --names 日本暖流,千岛寒流
 ```
 
 ---
