@@ -206,6 +206,12 @@
 | [planets](https://github.com/eastyou/planets) | 八大行星：特征卡、排行、对比与练习 | 行星数据、排序字段、四选一 |
 | [silkroad](https://github.com/eastyou/silkroad) | 丝绸之路：路线、城市、商品与人物 | 路线节点、城市史实、双向交流 |
 | [oceancurrent](https://github.com/eastyou/oceancurrent) | 洋流：16 条洋流性质、气候影响与渔场 | 暖寒流、渔场关联、SVG 分布图 |
+| [tectonics](https://github.com/eastyou/tectonics) | 板块构造：六大板块、边界类型与典型地点 | 板块数据、边界判断、SVG 示意 |
+| [air](https://github.com/eastyou/air) | 空气成分：占比、气体用途、质量与压缩计算 | 成分总和、气体性质、比例色条 |
+| [boiling](https://github.com/eastyou/boiling) | 沸腾与蒸发：对比表、沸点随海拔估算 | 蒸发因素、沸点近似、分子示意 |
+| [friction](https://github.com/eastyou/friction) | 摩擦力：三种摩擦类型、滑动摩擦计算 | 场景库、模糊匹配、SVG 示意 |
+| [teeth](https://github.com/eastyou/teeth) | 牙齿：乳牙恒牙、类型结构、龋齿预防 | 牙期判断、成因链、刷牙要点 |
+| [classical](https://github.com/eastyou/classical) | 文言虚词：10 个高频虚词用法与例句 | 一词多义、例句出处、四选一 |
 
 ---
 
@@ -2545,6 +2551,84 @@ oceancurrent list --ocean 太平洋
 oceancurrent show --name 日本暖流
 oceancurrent impact --name 北大西洋暖流
 oceancurrent compare --names 日本暖流,千岛寒流
+```
+
+## tectonics
+
+[![CI](https://github.com/eastyou/tectonics/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/tectonics/actions/workflows/ci.yml)
+
+初中地理板块构造工具：内置六大板块、生长与消亡两种边界类型，以及 10 个典型地点的所在板块与成因。支持板块查询、边界类型说明、地点成因查询、四选一测验与 A4 练习纸，演示页含板块与边界示意 SVG。
+
+```bash
+tectonics list
+tectonics show --name 亚欧板块
+tectonics boundary --type 生长边界
+tectonics place --name 喜马拉雅山
+```
+
+## air
+
+[![CI](https://github.com/eastyou/air/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/air/actions/workflows/ci.yml)
+
+小学科学空气成分工具：按体积占比列出氮气、氧气、氩气、二氧化碳等成分（总和恰为 100%）与用途，支持气体性质查询、空气质量计算（体积×密度）、气体可压缩计算（体积与压力成反比）与 A4 练习纸。
+
+```bash
+air composition
+air gas --name 氧气
+air mass --volume 1.2 --density 1.29
+air compress --volume 1.0 --pressure 2
+```
+
+## boiling
+
+[![CI](https://github.com/eastyou/boiling/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/boiling/actions/workflows/ci.yml)
+
+初中物理沸腾与蒸发工具：六维度对比表、按海拔估算水的沸点（教学近似）、按温度/表面积/风三因素判断蒸发快慢。附四选一测验、知识卡与 A4 练习纸。
+
+```bash
+boiling compare
+boiling boiling-point --altitude 1500
+boiling evaporate --temperature 25 --surface 2 --wind on
+boiling sheet --count 8 --seed 1 -o sheet.html --answers
+```
+
+## friction
+
+[![CI](https://github.com/eastyou/friction/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/friction/actions/workflows/ci.yml)
+
+初中物理摩擦力工具：静摩擦、滑动摩擦、滚动摩擦三种类型对比，滑动摩擦力计算（f=μN，教学简化），内置增大与减小摩擦场景库并支持模糊匹配建议。附四选一测验与 A4 练习纸。
+
+```bash
+friction types
+friction calc --force 50 --mu 0.3
+friction increase --scenario 防滑链
+friction reduce --scenario 推箱子费力
+```
+
+## teeth
+
+[![CI](https://github.com/eastyou/teeth/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/teeth/actions/workflows/ci.yml)
+
+小学科学牙齿工具：牙齿类型与结构、按年龄判断牙期（乳牙期/换牙期/恒牙期，教学简化）、龋齿成因链（细菌+糖+时间）与预防、巴氏刷牙法要点。附四选一测验与 A4 练习纸。
+
+```bash
+teeth types
+teeth count --age 7
+teeth decay --cause 细菌
+teeth brush
+```
+
+## classical
+
+[![CI](https://github.com/eastyou/classical/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/classical/actions/workflows/ci.yml)
+
+初中语文文言虚词工具：内置 10 个高频虚词（之、其、而、以、于、为、则、乃、若、且）共 51 种用法，例句取自常见课文并标注出处。支持用法查询、例句判断练习、四选一测验与 A4 练习纸。
+
+```bash
+classical list
+classical show --word 之
+classical sentence --word 之
+classical quiz --count 10 --seed 1
 ```
 
 ---
