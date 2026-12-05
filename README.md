@@ -212,6 +212,12 @@
 | [friction](https://github.com/eastyou/friction) | 摩擦力：三种摩擦类型、滑动摩擦计算 | 场景库、模糊匹配、SVG 示意 |
 | [teeth](https://github.com/eastyou/teeth) | 牙齿：乳牙恒牙、类型结构、龋齿预防 | 牙期判断、成因链、刷牙要点 |
 | [classical](https://github.com/eastyou/classical) | 文言虚词：10 个高频虚词用法与例句 | 一词多义、例句出处、四选一 |
+| [photogrowth](https://github.com/eastyou/photogrowth) | 光合与呼吸作用：对比表、方程式与影响因素 | 场所条件、能量变化、SVG 循环 |
+| [fossils](https://github.com/eastyou/fossils) | 化石与地质年代：形成步骤、类型与 13 个年代 | 年代排序、生物配对、时间轴 |
+| [earthmotion](https://github.com/eastyou/earthmotion) | 地球自转与公转：昼夜交替、四季与昼夜长短 | 半球规律、节气对应、SVG 示意图 |
+| [chickenrabbit](https://github.com/eastyou/chickenrabbit) | 鸡兔同笼：假设法求解、验算与应用题 | 整数解校验、步骤展示、SVG 图解 |
+| [keju](https://github.com/eastyou/keju) | 科举制度：沿革、四级考试、人物与影响 | 层级称号、前三甲、影响双面 |
+| [minerals](https://github.com/eastyou/minerals) | 矿物：莫氏硬度十级与 12 种矿物鉴别 | 硬度鉴定、光泽条痕、阶梯图 |
 
 ---
 
@@ -2629,6 +2635,84 @@ classical list
 classical show --word 之
 classical sentence --word 之
 classical quiz --count 10 --seed 1
+```
+
+## photogrowth
+
+[![CI](https://github.com/eastyou/photogrowth/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/photogrowth/actions/workflows/ci.yml)
+
+初中生物光合作用与呼吸作用工具：八维度对比表、化学方程式与场所条件、外界影响因素（光合：光照/二氧化碳/温度；呼吸：温度/氧气/水分）。附四选一测验、知识卡与 A4 练习纸，演示页含昼夜物质循环示意图。
+
+```bash
+photogrowth compare
+photogrowth equation --type 光合作用
+photogrowth factors --type 呼吸作用
+photogrowth sheet --count 8 --seed 1 -o sheet.html --answers
+```
+
+## fossils
+
+[![CI](https://github.com/eastyou/fossils/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/fossils/actions/workflows/ci.yml)
+
+小学科学化石与地质年代工具：化石形成五步、实体/遗迹/模铸/琥珀四种类型，13 个地质年代（前寒武纪到第四纪）含距今范围、主要生物与典型地层。支持年代时间先后排序、四选一测验与 A4 练习纸。
+
+```bash
+fossils formation
+fossils type --name 琥珀化石
+fossils era --name 侏罗纪
+fossils order --names 寒武纪,侏罗纪,第四纪
+```
+
+## earthmotion
+
+[![CI](https://github.com/eastyou/earthmotion/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/earthmotion/actions/workflows/ci.yml)
+
+初中地理地球自转与公转工具：自转（昼夜交替、东升西落）与公转（四季更替、地轴倾斜约 23.5°）知识卡与六维度对比，按日期纬度判断昼夜长短（北半球规律、南半球相反），半球季节与节气对应表。附测验与 A4 练习纸。
+
+```bash
+earthmotion rotate
+earthmotion compare
+earthmotion day --latitude 39.9 --date 2026-06-21
+earthmotion seasons --hemisphere n
+```
+
+## chickenrabbit
+
+[![CI](https://github.com/eastyou/chickenrabbit/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/chickenrabbit/actions/workflows/ci.yml)
+
+小学数学鸡兔同笼工具：假设法分步求解（假设全鸡→算脚差→除以 2 得兔数），支持参数校验（整数解保证）与验算、编题成应用题。练习纸混合求解、步骤填空与验算判断三类题，演示页含补脚 SVG 图解。
+
+```bash
+chickenrabbit solve --heads 35 --feet 94
+chickenrabbit verify --heads 35 --feet 94 --chickens 23 --rabbits 12
+chickenrabbit story --heads 8 --feet 22
+chickenrabbit sheet --count 8 --seed 1 -o sheet.html --answers
+```
+
+## keju
+
+[![CI](https://github.com/eastyou/keju/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/keju/actions/workflows/ci.yml)
+
+初中历史科举制度工具：七段沿革时间线（隋创立到 1905 废除）、童试到殿试四级考试与称号（秀才/举人/贡士/进士）、前三甲状元榜眼探花、5 位科举人物、三个时期的积极与消极影响。附测验与 A4 练习纸。
+
+```bash
+keju history
+keju level --name 乡试
+keju person --name 苏轼
+keju honors --top 3
+```
+
+## minerals
+
+[![CI](https://github.com/eastyou/minerals/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/minerals/actions/workflows/ci.yml)
+
+小学科学矿物工具：莫氏硬度十级（滑石到金刚石）含鉴定说明，12 种常见矿物的硬度、颜色、光泽（金属/玻璃/珍珠/土状）、条痕与用途。支持矿物查询与多矿物对比、四选一测验与 A4 练习纸。与 rocks（岩石分类）互补。
+
+```bash
+minerals scale
+minerals show --name 石英
+minerals hardness --name 金刚石
+minerals compare --names 石英,磁铁矿,云母
 ```
 
 ---
