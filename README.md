@@ -218,6 +218,12 @@
 | [chickenrabbit](https://github.com/eastyou/chickenrabbit) | 鸡兔同笼：假设法求解、验算与应用题 | 整数解校验、步骤展示、SVG 图解 |
 | [keju](https://github.com/eastyou/keju) | 科举制度：沿革、四级考试、人物与影响 | 层级称号、前三甲、影响双面 |
 | [minerals](https://github.com/eastyou/minerals) | 矿物：莫氏硬度十级与 12 种矿物鉴别 | 硬度鉴定、光泽条痕、阶梯图 |
+| [eclipse](https://github.com/eastyou/eclipse) | 日食与月食：类型、成因、条件与观测安全 | 三球位置、影子原理、SVG 示意 |
+| [typhoon](https://github.com/eastyou/typhoon) | 台风：结构、形成条件、风力分级与防御 | 风眼云墙、分级判读、名称查询 |
+| [energy](https://github.com/eastyou/energy) | 能源：可再生与不可再生分类、来源与用途 | 能源数据、环境影响、分类树 |
+| [greenhouse](https://github.com/eastyou/greenhouse) | 温室效应与低碳生活：成因链、气体与建议 | 成因步骤、低碳分类、SVG 示意 |
+| [proverb](https://github.com/eastyou/proverb) | 谚语俗语：45 条分类、释义与模糊查询 | 类别归类、情境选择、模糊匹配 |
+| [volcano](https://github.com/eastyou/volcano) | 火山：结构、著名火山、喷发物与利弊 | 火山带、活休眠死、剖面示意 |
 
 ---
 
@@ -2713,6 +2719,84 @@ minerals scale
 minerals show --name 石英
 minerals hardness --name 金刚石
 minerals compare --names 石英,磁铁矿,云母
+```
+
+## eclipse
+
+[![CI](https://github.com/eastyou/eclipse/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/eclipse/actions/workflows/ci.yml)
+
+小学科学日食与月食工具：日全食/日环食/日偏食与月全食/月偏食类型表，成因（三球位置与影子原理）、发生条件（新月/满月前后成直线）、观测注意事项（README 开头即强调日食绝不可直视太阳）。附四选一测验与 A4 练习纸。
+
+```bash
+eclipse types
+eclipse cause --type 日食
+eclipse condition --type 月食
+eclipse observe --type 日食
+```
+
+## typhoon
+
+[![CI](https://github.com/eastyou/typhoon/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/typhoon/actions/workflows/ci.yml)
+
+初中地理台风工具：台风结构（风眼/眼壁/螺旋雨带）、形成条件、按风力级数 8–17 判级（热带风暴到超强台风）、12 个台风名称查询、危害与防御。附四选一测验、知识卡与 A4 练习纸。
+
+```bash
+typhoon structure
+typhoon grade --wind 14
+typhoon name --name 海燕
+typhoon defense
+```
+
+## energy
+
+[![CI](https://github.com/eastyou/energy/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/energy/actions/workflows/ci.yml)
+
+小学科学能源工具：12 种能源（太阳能、风能、水能、地热能、煤、石油、天然气、核能等）的可再生分类、来源、特点与用途，可再生判断与替代建议、开发利用的环境影响与缓解措施。附测验与 A4 练习纸。
+
+```bash
+energy types
+energy show --name 风能
+energy renew --name 煤
+energy impact --name 煤
+```
+
+## greenhouse
+
+[![CI](https://github.com/eastyou/greenhouse/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/greenhouse/actions/workflows/ci.yml)
+
+小学科学温室效应与低碳生活工具：五步成因链（太阳辐射→地表升温→红外辐射→气体吸收→热量滞留）、四种温室气体、全球变暖影响、按类别（出行/用电/饮食/购物）的低碳建议。附测验与 A4 练习纸，注明温室效应本身是自然现象。
+
+```bash
+greenhouse cause
+greenhouse gas --name 二氧化碳
+greenhouse impact
+greenhouse action --category 出行
+```
+
+## proverb
+
+[![CI](https://github.com/eastyou/proverb/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/proverb/actions/workflows/ci.yml)
+
+小学语文谚语俗语工具：内置 45 条谚语（9 个类别：时间/学习/勤奋/团结/节俭等），含释义与适用场景，支持按类别筛选、模糊包含查询（命中多条全部列出）、情境选择与释义四选一测验、A4 练习纸。
+
+```bash
+proverb list --category 时间
+proverb show --text 光阴
+proverb quiz --count 10 --seed 1
+proverb sheet --count 8 --seed 1 -o sheet.html --answers
+```
+
+## volcano
+
+[![CI](https://github.com/eastyou/volcano/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/volcano/actions/workflows/ci.yml)
+
+初中地理火山工具：火山结构（岩浆房/通道/火山锥/火山口）、9 座著名火山的类型与特征、四种喷发物、环太平洋与地中海-喜马拉雅两条火山带、火山给人类带来的好处。附测验与 A4 练习纸，剖面示意 SVG。
+
+```bash
+volcano structure
+volcano type --name 富士山
+volcano erupt --material 火山灰
+volcano belt --name 环太平洋
 ```
 
 ---
