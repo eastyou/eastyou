@@ -224,6 +224,12 @@
 | [greenhouse](https://github.com/eastyou/greenhouse) | 温室效应与低碳生活：成因链、气体与建议 | 成因步骤、低碳分类、SVG 示意 |
 | [proverb](https://github.com/eastyou/proverb) | 谚语俗语：45 条分类、释义与模糊查询 | 类别归类、情境选择、模糊匹配 |
 | [volcano](https://github.com/eastyou/volcano) | 火山：结构、著名火山、喷发物与利弊 | 火山带、活休眠死、剖面示意 |
+| [workenergy](https://github.com/eastyou/workenergy) | 功与机械能：功功率计算、能量形式与转化 | 公式换算、动能势能、场景分析 |
+| [desert](https://github.com/eastyou/desert) | 沙漠：成因、地貌、著名沙漠与防治 | 沙丘绿洲、荒漠化、防治措施 |
+| [glacier](https://github.com/eastyou/glacier) | 冰川：山岳大陆冰川、作用地貌与退缩 | 冰斗U形谷、侵蚀搬运堆积、SVG |
+| [flower](https://github.com/eastyou/flower) | 花果实种子：花结构、传粉受精与种子 | 部位功能、传播方式、剖面示意 |
+| [classicalword](https://github.com/eastyou/classicalword) | 文言实词：28 个古今异义与例句出处 | 词义变化、例句配对、四选一 |
+| [conversion](https://github.com/eastyou/conversion) | 词性转换：34 组转换对与后缀规则 | 后缀规则、转换查询、四选一 |
 
 ---
 
@@ -2797,6 +2803,84 @@ volcano structure
 volcano type --name 富士山
 volcano erupt --material 火山灰
 volcano belt --name 环太平洋
+```
+
+## workenergy
+
+[![CI](https://github.com/eastyou/workenergy/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/workenergy/actions/workflows/ci.yml)
+
+初中物理功与机械能工具：功 W=Fs 与功率 P=W/t 计算（保留 2 位小数带单位），动能、重力势能、弹性势能、机械能四种能量形式，6 个动能势能转化场景。附四选一测验、知识卡与 A4 练习纸。
+
+```bash
+workenergy work --force 50 --distance 2
+workenergy power --work 100 --time 5
+workenergy energy --kind 动能
+workenergy convert --scenario 自由下落
+```
+
+## desert
+
+[![CI](https://github.com/eastyou/desert/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/desert/actions/workflows/ci.yml)
+
+初中地理沙漠工具：沙漠成因与分布规律、沙丘/砾漠/绿洲等地貌、10 座著名沙漠（位置/面积/气候/特征）、荒漠化人为与自然成因及 8 种防治措施。附四选一测验与 A4 练习纸。
+
+```bash
+desert cause
+desert landform --name 沙丘
+desert show --name 撒哈拉沙漠
+desert prevent --measure 植树造林
+```
+
+## glacier
+
+[![CI](https://github.com/eastyou/glacier/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/glacier/actions/workflows/ci.yml)
+
+初中地理冰川工具：山岳冰川与大陆冰川对比、冰川三种作用（侵蚀/搬运/堆积）及形成的地貌（冰斗/U形谷/角峰/冰碛垄/冰蚀湖）、冰川退缩现状原因与影响。附四选一测验与 A4 练习纸。
+
+```bash
+glacier types
+glacier action --name 侵蚀
+glacier landform --name 冰斗
+glacier retreat
+```
+
+## flower
+
+[![CI](https://github.com/eastyou/flower/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/flower/actions/workflows/ci.yml)
+
+初中生物花果实种子工具：花的结构（花萼/花冠/雄蕊/雌蕊等 10 部位）、传粉与受精过程、种子结构（种皮/胚/胚芽/胚轴/胚根/子叶）、果实与种子的四种传播方式。附四选一测验与 A4 练习纸，演示页含花剖面与种子萌发 SVG。
+
+```bash
+flower structure
+flower process --name 传粉
+flower seed --name 胚
+flower fruit
+```
+
+## classicalword
+
+[![CI](https://github.com/eastyou/classicalword/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/classicalword/actions/workflows/ci.yml)
+
+初中语文文言实词工具：内置 28 个高频实词（走、亡、汤、池、兵、妻子、卑鄙、交通等）的古今异义、词性变化与例句出处。支持单个查询、多词对比、四选一测验与 A4 练习纸。
+
+```bash
+classicalword list
+classicalword show --word 走
+classicalword compare --words 走,亡,汤
+classicalword quiz --count 10 --seed 1
+```
+
+## conversion
+
+[![CI](https://github.com/eastyou/conversion/actions/workflows/ci.yml/badge.svg)](https://github.com/eastyou/conversion/actions/workflows/ci.yml)
+
+小学英语词性转换工具：内置 34 组转换对（动词→名词、名词→形容词、形容词→副词及不规则转换）与 12 条后缀规则。支持规则表、查询某个词的全部常见转换、转换规则说明与四选一测验。
+
+```bash
+conversion rules
+conversion find --word act
+conversion transform --word beauty
+conversion quiz --count 10 --seed 1
 ```
 
 ---
